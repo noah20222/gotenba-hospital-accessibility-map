@@ -3,7 +3,9 @@
 <html lang="ja">
 
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0">
 
@@ -156,6 +158,7 @@ button {
 }
 
 </style>
+
 </head>
 
 <body>
@@ -260,13 +263,14 @@ step="5">
 <h3>2. 分析条件</h3>
 
 <table>
+
 <tr><th>項目</th><th>設定</th></tr>
 <tr><td>評価日</td><td>2026年10月14日</td></tr>
 <tr><td>徒歩速度</td><td>4.0km/h</td></tr>
 <tr><td>バス停・駅まで</td><td>徒歩10分以内</td></tr>
 <tr><td>降車地点から病院</td><td>徒歩10分以内</td></tr>
 <tr><td>直接徒歩</td><td>10分以内</td></tr>
-<tr><td>徒歩乗換</td><td>8分以内</td></tr>
+<tr><td>徒歩乗換</td><td>15分以内</td></tr>
 <tr><td>最低乗換時間</td><td>2分</td></tr>
 <tr><td>最大乗換回数</td><td>2回</td></tr>
 <tr><td>最大片道所要時間</td><td>180分</td></tr>
@@ -274,6 +278,7 @@ step="5">
 <tr><td>病院到着期限</td><td>11:00</td></tr>
 <tr><td>病院滞在</td><td>120分</td></tr>
 <tr><td>帰宅期限</td><td>17:00</td></tr>
+
 </table>
 
 <h3>3. 到達可能の判定</h3>
@@ -311,6 +316,7 @@ step="5">
 <h3>6. 評価指標</h3>
 
 <ul>
+
 <li>
 <b>最短所要時間：</b>
 12出発時刻のうち、病院へ到達できた
@@ -334,6 +340,7 @@ step="5">
 12出発時刻のうち、
 往復通院が成立した割合。
 </li>
+
 </ul>
 
 <h3>7. メッシュ単位の評価</h3>
@@ -346,13 +353,17 @@ step="5">
 <h3>8. 路線網</h3>
 
 <p>
-バス路線網はgotenba_bus_links.gpkg、
-JR御殿場線は鉄道.gpkgを使用する。
+バス路線網はgotenba_bus_links.gpkgのbus_linksを使用し、
+link_id単位で重複を除去する。
 </p>
 
 <p>
-路線網はアクセシビリティ評価とは別の
-参考情報として表示する。
+JR御殿場線は鉄道.gpkgの鉄道レイヤーを使用し、
+空ジオメトリを除外する。
+</p>
+
+<p>
+路線網はアクセシビリティ評価とは別の参考情報として表示する。
 </p>
 
 <h3>9. 注意事項</h3>
@@ -365,6 +376,7 @@ JR御殿場線は鉄道.gpkgを使用する。
 </ul>
 
 </div>
+
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
@@ -380,6 +392,24 @@ const map = L.map("map").setView(
     [35.3, 138.93],
     12
 );
+
+// 表示順序
+map.createPane("meshPane");
+map.getPane("meshPane").style.zIndex = 410;
+
+map.createPane("busPane");
+map.getPane("busPane").style.zIndex = 430;
+
+map.createPane("railPane");
+map.getPane("railPane").style.zIndex = 440;
+
+map.createPane("hospitalPane");
+map.getPane("hospitalPane").style.zIndex = 450;
+
+
+// ==========================================================
+// 背景地図
+// ==========================================================
 
 const bases = {
 
@@ -833,18 +863,92 @@ fetch("./data.json")
 
     data = d;
 
-    // 病院
-    hospitalLayer = L.geoJSON(
-        d.hospitals,
+    // メッシュ
+    meshLayer = L.geoJSON(
+        null,
         {
+            pane: "meshPane",
+
             pointToLayer: (feature, latlng) =>
                 L.circleMarker(
                     latlng,
                     {
+                        pane: "meshPane",
+                        radius: 5,
+                        fillOpacity: meshOpacity
+                    }
+                )
+        }
+    );
+
+    meshLayer.addTo(map);
+
+    // バス路線網
+    busRouteLayer = L.geoJSON(
+        d.bus_routes,
+        {
+            pane: "busPane",
+
+            style: {
+                pane: "busPane",
+                color: "#1976d2",
+                weight: 3,
+                opacity: 0.9
+            },
+
+            onEachFeature: (feature, layer) => {
+
+                layer.bindTooltip(
+                    "バス路線網",
+                    {
+                        sticky: true
+                    }
+                );
+            }
+        }
+    );
+
+    // JR御殿場線
+    railRouteLayer = L.geoJSON(
+        d.rail_routes,
+        {
+            pane: "railPane",
+
+            style: {
+                pane: "railPane",
+                color: "#9c27b0",
+                weight: 4,
+                opacity: 0.95
+            },
+
+            onEachFeature: (feature, layer) => {
+
+                layer.bindTooltip(
+                    "JR御殿場線",
+                    {
+                        sticky: true
+                    }
+                );
+            }
+        }
+    );
+
+    // 病院
+    hospitalLayer = L.geoJSON(
+        d.hospitals,
+        {
+            pane: "hospitalPane",
+
+            pointToLayer: (feature, latlng) =>
+                L.circleMarker(
+                    latlng,
+                    {
+                        pane: "hospitalPane",
                         radius: 6,
                         color: "#003366",
                         fillColor: "#003366",
-                        fillOpacity: 1
+                        fillOpacity: 1,
+                        weight: 1
                     }
                 ),
 
@@ -861,7 +965,8 @@ fetch("./data.json")
                 layer.bindTooltip(
                     String(name),
                     {
-                        sticky: true
+                        sticky: true,
+                        direction: "top"
                     }
                 );
 
@@ -871,78 +976,6 @@ fetch("./data.json")
     );
 
     hospitalLayer.addTo(map);
-
-    // メッシュ
-    meshLayer = L.geoJSON(
-        null,
-        {
-            pointToLayer: (feature, latlng) =>
-                L.circleMarker(
-                    latlng,
-                    {
-                        radius: 5,
-                        fillOpacity: meshOpacity
-                    }
-                )
-        }
-    );
-
-    meshLayer.addTo(map);
-
-    // バス路線網
-    busRouteLayer = L.geoJSON(
-        d.bus_routes,
-        {
-            style: {
-                color: "#1976d2",
-                weight: 3,
-                opacity: 0.85
-            },
-
-            onEachFeature: (feature, layer) => {
-
-                const p = feature.properties || {};
-
-                const name = (
-                    p.route_name ||
-                    "バス路線"
-                );
-
-                layer.bindTooltip(
-                    String(name),
-                    {
-                        sticky: true
-                    }
-                );
-            }
-        }
-    );
-
-    // JR御殿場線
-    railRouteLayer = L.geoJSON(
-        d.rail_routes,
-        {
-            style: {
-                color: "#9c27b0",
-                weight: 4,
-                opacity: 0.9
-            },
-
-            onEachFeature: (feature, layer) => {
-
-                const p = feature.properties || {};
-
-                layer.bindTooltip(
-                    String(
-                        p.route_name || "JR御殿場線"
-                    ),
-                    {
-                        sticky: true
-                    }
-                );
-            }
-        }
-    );
 
     document.getElementById(
         "info"
