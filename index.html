@@ -3,9 +3,7 @@
 <html lang="ja">
 
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0">
 
@@ -158,7 +156,6 @@ button {
 }
 
 </style>
-
 </head>
 
 <body>
@@ -167,7 +164,7 @@ button {
 御殿場市 医療アクセシビリティマップ
 <small>
 富士急バス＋JR御殿場線｜
-500mメッシュ・試験分析
+125mメッシュ・人口1人以上
 </small>
 </header>
 
@@ -194,7 +191,7 @@ button {
 
 <label>
 <input id="meshes" type="checkbox" checked>
-500mメッシュ
+125mメッシュ
 </label>
 
 <label>
@@ -255,17 +252,23 @@ step="5">
 <h3>1. 分析概要</h3>
 
 <p>
-御殿場市内の500mメッシュ重心から、
+人口1人以上の125mメッシュ重心から、
 徒歩・富士急バス・JR御殿場線を利用して
 医療施設へ到達できるかを評価する。
+</p>
+
+<p>
+人口0人および人口不明のメッシュは
+経路探索対象外とする。
 </p>
 
 <h3>2. 分析条件</h3>
 
 <table>
-
 <tr><th>項目</th><th>設定</th></tr>
 <tr><td>評価日</td><td>2026年10月14日</td></tr>
+<tr><td>評価単位</td><td>125mメッシュ</td></tr>
+<tr><td>人口条件</td><td>POP_Tが1人以上</td></tr>
 <tr><td>徒歩速度</td><td>4.0km/h</td></tr>
 <tr><td>バス停・駅まで</td><td>徒歩10分以内</td></tr>
 <tr><td>降車地点から病院</td><td>徒歩10分以内</td></tr>
@@ -278,30 +281,37 @@ step="5">
 <tr><td>病院到着期限</td><td>11:00</td></tr>
 <tr><td>病院滞在</td><td>120分</td></tr>
 <tr><td>帰宅期限</td><td>17:00</td></tr>
-
 </table>
 
 <h3>3. 到達可能の判定</h3>
 
 <p>
-設定した出発時刻から、徒歩・バス・JRを利用し、
-徒歩アクセス、乗換回数、所要時間の条件を満たして
+設定した出発時刻から、
+徒歩・バス・JRを利用して
 11:00までに病院へ到着できる場合を
-「到達可能」とする。
+到達可能とする。
 </p>
 
 <p>
-病院まで直接徒歩10分以内で到達できる場合も
+徒歩アクセス、乗換回数、
+最大所要時間などの条件を満たす必要がある。
+</p>
+
+<p>
+病院まで直接徒歩10分以内の場合も
 到達可能とする。
 </p>
 
 <h3>4. 到達不可能の判定</h3>
 
 <p>
-条件を満たす経路が見つからない場合を
-「到達不可能」とする。
-道路ネットワークに接続できない地点は
-「道路接続不可」として区別する。
+設定した条件を満たす経路が見つからない場合を
+到達不可能とする。
+</p>
+
+<p>
+人口0人・人口不明のメッシュは
+到達不可能ではなく、分析対象外である。
 </p>
 
 <h3>5. 往復通院可能の判定</h3>
@@ -310,60 +320,45 @@ step="5">
 11:00までに病院へ到着し、
 120分滞在した後、
 17:00までに出発地点へ帰着できる場合を
-「往復通院可能」とする。
+往復通院可能とする。
+</p>
+
+<p>
+往路は最早到着経路を基準とするため、
+別の往路なら往復できるケースを
+見落とす可能性がある。
 </p>
 
 <h3>6. 評価指標</h3>
 
 <ul>
-
-<li>
-<b>最短所要時間：</b>
-12出発時刻のうち、病院へ到達できた
-経路の最短所要時間。
-</li>
-
-<li>
-<b>乗換回数：</b>
-最初の乗車を除いた乗換回数。
-徒歩のみの場合は0回。
-</li>
-
-<li>
-<b>到達可能率：</b>
-12出発時刻のうち、
-病院到達が成立した割合。
-</li>
-
-<li>
-<b>往復通院可能率：</b>
-12出発時刻のうち、
-往復通院が成立した割合。
-</li>
-
+<li>最短所要時間：到達できた経路の最短時間</li>
+<li>乗換回数：探索された経路の最小乗換回数</li>
+<li>到達可能率：12出発時刻の到達成立割合</li>
+<li>往復通院可能率：12出発時刻の往復成立割合</li>
 </ul>
 
 <h3>7. メッシュ単位の評価</h3>
 
 <p>
-対象病院の中で、指標ごとに最も有利な値を表示する。
-指標によって選ばれる病院が異なる場合がある。
+各メッシュについて、対象病院の中で
+指標ごとに最も有利な値を表示する。
+</p>
+
+<p>
+指標によって評価対象となる病院が
+異なる場合がある。
 </p>
 
 <h3>8. 路線網</h3>
 
 <p>
-バス路線網はgotenba_bus_links.gpkgのbus_linksを使用し、
-link_id単位で重複を除去する。
+バス路線網はgotenba_bus_links.gpkgの
+bus_linksレイヤーを使用する。
 </p>
 
 <p>
-JR御殿場線は鉄道.gpkgの鉄道レイヤーを使用し、
-空ジオメトリを除外する。
-</p>
-
-<p>
-路線網はアクセシビリティ評価とは別の参考情報として表示する。
+鉄道路線網は鉄道.gpkgの鉄道レイヤーを使用する。
 </p>
 
 <h3>9. 注意事項</h3>
@@ -376,7 +371,6 @@ JR御殿場線は鉄道.gpkgの鉄道レイヤーを使用し、
 </ul>
 
 </div>
-
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
@@ -393,7 +387,6 @@ const map = L.map("map").setView(
     12
 );
 
-// 表示順序
 map.createPane("meshPane");
 map.getPane("meshPane").style.zIndex = 410;
 
@@ -439,7 +432,6 @@ const bases = {
 };
 
 let activeBase = bases.osm;
-
 activeBase.addTo(map);
 
 
@@ -448,11 +440,8 @@ activeBase.addTo(map);
 // ==========================================================
 
 let meshLayer = L.geoJSON(null);
-
 let hospitalLayer = L.geoJSON(null);
-
 let busRouteLayer = L.geoJSON(null);
-
 let railRouteLayer = L.geoJSON(null);
 
 let data = null;
@@ -471,7 +460,6 @@ const colors = [
 ];
 
 let transparency = 30;
-
 let meshOpacity = 0.70;
 
 
@@ -542,6 +530,7 @@ function popup(p) {
 
     return `
     <b>メッシュ ${p.mesh_id || ""}</b><br>
+    人口: ${fmt(p.POP_T)}人<br>
     最短所要時間: ${fmt(p.best_min_time)}分<br>
     乗換回数: ${fmt(p.best_transfer_min)}回<br>
     到達可能率: ${fmt(p.best_reachable_rate)}%<br>
@@ -666,13 +655,11 @@ function render() {
     ).value;
 
     meshLayer.clearLayers();
-
     meshLayer.addData(data.meshes);
 
     meshLayer.eachLayer(layer => {
 
         const p = layer.feature.properties || {};
-
         const color = colorFor(p, metric);
 
         if (layer.setStyle) {
@@ -981,7 +968,7 @@ fetch("./data.json")
         "info"
     ).textContent =
         "評価日: " + d.metadata.date +
-        " ｜メッシュ: " +
+        " ｜人口ありメッシュ: " +
         d.meshes.features.length +
         " ｜病院: " +
         d.hospitals.features.length +
