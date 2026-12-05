@@ -4,157 +4,131 @@
 
 <head>
 
-<meta charset="UTF-8">
+<meta charset="utf-8">
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+<meta
+name="viewport"
+content="width=device-width,initial-scale=1"
+>
 
-<title>御殿場市 医療アクセシビリティマップ</title>
+<title>
+御殿場 病院アクセシビリティ 500m
+</title>
 
-<link rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link
+rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+>
 
 <style>
 
-html, body {
-    margin: 0;
-    height: 100%;
-    font-family: Arial, "Meiryo", sans-serif;
-    color: #183657;
+html,body{
+ margin:0;
+ height:100%;
+ font-family:Arial,"Meiryo",sans-serif;
+ color:#17324d;
 }
 
-header {
-    background: #193555;
-    color: white;
-    padding: 12px 16px;
-    font-weight: bold;
-    font-size: 20px;
+header{
+ background:#193555;
+ color:white;
+ padding:12px 16px;
+ font-size:19px;
+ font-weight:bold;
 }
 
-header small {
-    display: block;
-    font-size: 12px;
-    margin-top: 6px;
-    font-weight: normal;
+header small{
+ display:block;
+ font-size:12px;
+ font-weight:normal;
+ margin-top:4px;
 }
 
-.toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding: 10px 14px;
-    background: #f5f7fa;
-    align-items: center;
+.controls{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+ align-items:center;
+ padding:9px 12px;
+ background:#eef3f8;
+ font-size:13px;
 }
 
-.toolbar label {
-    font-size: 13px;
-    font-weight: bold;
+select,button{
+ padding:6px;
 }
 
-.toolbar select {
-    display: block;
-    margin-top: 5px;
-    padding: 7px;
-    min-width: 180px;
+#info{
+ padding:6px 12px;
+ font-size:12px;
+ background:#e4ebf3;
 }
 
-.extra {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    align-items: center;
-    padding: 8px 14px;
-    background: #eef2f7;
-    font-size: 13px;
+#map{
+ height:calc(100vh - 205px);
+ min-height:400px;
 }
 
-.extra input[type="range"] {
-    width: 170px;
-    vertical-align: middle;
+.osm-bw{
+ filter:grayscale(100%);
 }
 
-button {
-    padding: 7px 12px;
-    border: 1px solid #aaa;
-    border-radius: 4px;
-    cursor: pointer;
+.legend{
+ background:white;
+ padding:10px;
+ line-height:1.8;
+ box-shadow:0 1px 6px #777;
+ font-size:12px;
 }
 
-#info {
-    background: #eaf0f6;
-    padding: 8px 14px;
-    font-size: 13px;
+.swatch{
+ display:inline-block;
+ width:13px;
+ height:13px;
+ border:1px solid #888;
+ margin-right:5px;
+ vertical-align:middle;
 }
 
-#map {
-    height: calc(100vh - 240px);
-    min-height: 380px;
+.hatch{
+ background:repeating-linear-gradient(
+ 45deg,
+ #fff 0 3px,
+ #222 3px 5px
+ );
 }
 
-.legend {
-    background: white;
-    padding: 10px 12px;
-    line-height: 1.7;
-    box-shadow: 0 1px 6px #777;
-    border-radius: 4px;
-    font-size: 12px;
+#help{
+ display:none;
+ position:fixed;
+ z-index:9999;
+ top:7%;
+ left:10%;
+ width:80%;
+ max-height:82%;
+ overflow:auto;
+ background:white;
+ padding:20px;
+ box-shadow:0 0 0 9999px #0007;
+ box-sizing:border-box;
 }
 
-.swatch {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    margin-right: 6px;
-    border: 1px solid #777;
+#error{
+ color:#b00020;
+ padding:6px;
 }
 
-#error {
-    display: none;
-    background: #fff1f1;
-    color: #a00000;
-    padding: 10px;
-}
+@media(max-width:700px){
 
-#helpOverlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.35);
-    z-index: 9999;
-}
+ #map{
+  height:65vh;
+ }
 
-#helpPanel {
-    display: none;
-    position: fixed;
-    top: 8%;
-    left: 10%;
-    width: 80%;
-    max-height: 84%;
-    overflow: auto;
-    background: white;
-    z-index: 10000;
-    padding: 24px;
-    box-shadow: 0 0 20px rgba(0,0,0,0.4);
-    border-radius: 8px;
-    font-size: 14px;
-    line-height: 1.8;
-    box-sizing: border-box;
-}
+ #help{
+  left:3%;
+  width:94%;
+ }
 
-#helpPanel table {
-    border-collapse: collapse;
-    width: 100%;
-}
-
-#helpPanel th,
-#helpPanel td {
-    border: 1px solid #ccc;
-    padding: 6px;
-}
-
-#helpPanel th {
-    background: #eaf0f6;
 }
 
 </style>
@@ -164,32 +138,68 @@ button {
 <body>
 
 <header>
-御殿場市 医療アクセシビリティマップ
+
+御殿場市 病院アクセシビリティマップ
+
 <small>
-富士急バス＋JR御殿場線｜
-500mメッシュ・試験分析
+500mメッシュ｜
+路線バス＋病院送迎バス＋JR｜
+高齢者徒歩3.0km/h｜
+v11.18
 </small>
+
 </header>
 
-<div class="toolbar">
+<div class="controls">
 
 <label>
 表示指標
+
 <select id="metric">
-<option value="best_min_time">最短所要時間</option>
-<option value="best_transfer_min">乗換回数</option>
-<option value="best_reachable_rate">到達可能率</option>
-<option value="best_roundtrip_rate">往復通院可能率</option>
+
+<option value="best_min_time">
+最短所要時間
+</option>
+
+<option value="best_transfer_min">
+最小乗換回数
+</option>
+
+<option value="best_reachable_rate">
+到達可能率
+</option>
+
+<option value="best_roundtrip_rate">
+往復可能率
+</option>
+
 </select>
+
 </label>
 
 <label>
 背景地図
+
 <select id="base">
-<option value="osm">OpenStreetMap</option>
-<option value="pale">国土地理院 淡色地図</option>
-<option value="std">国土地理院 標準地図</option>
+
+<option value="osm">
+OpenStreetMap
+</option>
+
+<option value="bw">
+OpenStreetMap 白黒
+</option>
+
+<option value="pale">
+国土地理院 淡色
+</option>
+
+<option value="std">
+国土地理院 標準
+</option>
+
 </select>
+
 </label>
 
 <label>
@@ -198,185 +208,189 @@ button {
 </label>
 
 <label>
-<input id="hospitals" type="checkbox" checked>
+<input id="facilities" type="checkbox" checked>
 病院
 </label>
 
 <label>
-<input id="busRoutes" type="checkbox">
-バス路線網
+<input id="stops" type="checkbox">
+許可停留所
 </label>
 
 <label>
-<input id="railRoutes" type="checkbox">
+<input id="bus" type="checkbox">
+路線バス
+</label>
+
+<label>
+<input id="shuttle" type="checkbox" checked>
+病院送迎バス
+</label>
+
+<label>
+<input id="rail" type="checkbox">
 JR御殿場線
 </label>
 
-</div>
-
-<div class="extra">
+<label>
+<input id="urban" type="checkbox">
+都市計画区域
+</label>
 
 <label>
-<b>メッシュ透過度</b>
+
+透過度
+
 <input
+id="opacity"
 type="range"
-id="meshOpacity"
 min="0"
 max="100"
 value="30"
-step="5">
-<span id="opacityValue">30%</span>
+>
+
+<span id="opval">
+30%
+</span>
+
 </label>
 
-<button id="openHelp">
-分析条件・指標の説明
+<button id="helpbtn">
+分析条件
 </button>
 
 </div>
 
 <div id="info">
-データ読み込み中...
+読み込み中...
 </div>
 
 <div id="error"></div>
 
 <div id="map"></div>
 
-<div id="helpOverlay"></div>
+<div id="help">
 
-<div id="helpPanel">
-
-<button id="closeHelp" style="float:right;">
+<button id="close">
 閉じる
 </button>
 
-<h2>分析条件・指標の説明</h2>
+<h2>
+分析条件・注意事項
+</h2>
 
-<h3>1. 分析概要</h3>
+<h3>分析条件</h3>
 
-<p>
-御殿場市内の500mメッシュ重心から、
-徒歩・富士急バス・JR御殿場線を利用して
-医療施設へ到達できるかを評価する。
-</p>
+<ul>
 
-<h3>2. 分析条件</h3>
+<li>評価日：2026年10月14日</li>
 
-<table>
+<li>出発：7:00～13:00</li>
 
-<tr><th>項目</th><th>設定</th></tr>
-<tr><td>評価日</td><td>2026年10月14日</td></tr>
-<tr><td>徒歩速度</td><td>4.0km/h</td></tr>
-<tr><td>バス停・駅まで</td><td>徒歩10分以内</td></tr>
-<tr><td>降車地点から病院</td><td>徒歩10分以内</td></tr>
-<tr><td>直接徒歩</td><td>10分以内</td></tr>
-<tr><td>徒歩乗換</td><td>15分以内</td></tr>
-<tr><td>最低乗換時間</td><td>2分</td></tr>
-<tr><td>最大乗換回数</td><td>2回</td></tr>
-<tr><td>最大片道所要時間</td><td>180分</td></tr>
-<tr><td>出発時刻</td><td>7:00～9:45、15分間隔</td></tr>
-<tr><td>病院到着期限</td><td>11:00</td></tr>
-<tr><td>病院滞在</td><td>120分</td></tr>
-<tr><td>帰宅期限</td><td>17:00</td></tr>
+<li>出発間隔：15分（25時刻）</li>
 
-</table>
+<li>徒歩速度：3.0km/h</li>
 
-<h3>3. 到達可能の判定</h3>
+<li>停留所アクセス：10分</li>
 
-<p>
-設定した出発時刻から、徒歩・バス・JRを利用し、
-徒歩アクセス、乗換回数、所要時間の条件を満たして
-11:00までに病院へ到着できる場合を
-「到達可能」とする。
-</p>
+<li>病院側徒歩：10分</li>
+
+<li>直接徒歩：20分</li>
+
+<li>徒歩乗換：10分</li>
+
+<li>最低乗換時間：2分</li>
+
+<li>最大乗換：2回</li>
+
+<li>片道最大所要時間：180分</li>
+
+<li>病院滞在：90分</li>
+
+<li>帰宅期限：18:00</li>
+
+</ul>
+
+<h3>許可停留所</h3>
 
 <p>
-病院まで直接徒歩10分以内で到達できる場合も
-到達可能とする。
+路線バスは路線バス停GPKG、
+病院送迎バスは送迎バス停GPKGと
+名称・位置が一致する停留所のみ乗降可能。
+位置照合の上限は80m。
+JR駅は利用可能。
 </p>
 
-<h3>4. 到達不可能の判定</h3>
-
-<p>
-条件を満たす経路が見つからない場合を
-「到達不可能」とする。
-道路ネットワークに接続できない地点は
-「道路接続不可」として区別する。
-</p>
-
-<h3>5. 往復通院可能の判定</h3>
-
-<p>
-11:00までに病院へ到着し、
-120分滞在した後、
-17:00までに出発地点へ帰着できる場合を
-「往復通院可能」とする。
-</p>
-
-<h3>6. 評価指標</h3>
+<h3>評価指標</h3>
 
 <ul>
 
 <li>
-<b>最短所要時間：</b>
-12出発時刻のうち、病院へ到達できた
-経路の最短所要時間。
+最短所要時間：
+25時刻中の最短所要時間
 </li>
 
 <li>
-<b>乗換回数：</b>
-最初の乗車を除いた乗換回数。
-徒歩のみの場合は0回。
+最小乗換回数：
+到達可能な経路の最小乗換回数
 </li>
 
 <li>
-<b>到達可能率：</b>
-12出発時刻のうち、
-病院到達が成立した割合。
+到達可能率：
+25時刻中の片道到達可能割合
 </li>
 
 <li>
-<b>往復通院可能率：</b>
-12出発時刻のうち、
-往復通院が成立した割合。
+往復可能率：
+90分滞在後、18時までに帰宅可能な割合
 </li>
 
 </ul>
 
-<h3>7. メッシュ単位の評価</h3>
+<h3>到達不可</h3>
 
 <p>
-対象病院の中で、指標ごとに最も有利な値を表示する。
-指標によって選ばれる病院が異なる場合がある。
-</p>
-
-<h3>8. 路線網</h3>
-
-<p>
-バス路線網はgotenba_bus_links.gpkgのbus_linksを使用し、
-link_id単位で重複を除去する。
+黒色は設定条件内で到達できないことを示す。
+道路の断絶だけを意味するものではない。
 </p>
 
 <p>
-JR御殿場線は鉄道.gpkgの鉄道レイヤーを使用し、
-空ジオメトリを除外する。
+白地に黒い斜線は、
+道路スナップ距離が150mを超えるメッシュ。
 </p>
 
-<p>
-路線網はアクセシビリティ評価とは別の参考情報として表示する。
-</p>
-
-<h3>9. 注意事項</h3>
+<h3>注意事項</h3>
 
 <ul>
-<li>JR御殿場線には推定時刻を含む。</li>
-<li>道路接続は最近傍道路ノード方式。</li>
-<li>到達可能率は確率予測ではない。</li>
-<li>本結果は試験分析である。</li>
+
+<li>
+徒歩速度3.0km/hは分析上の仮定値。
+</li>
+
+<li>
+病院送迎バスの利用資格は未判定。
+</li>
+
+<li>
+JR御殿場線は推定GTFSを使用。
+</li>
+
+<li>
+道路の徒歩通行禁止区間は未判定。
+</li>
+
+<li>
+病院の診療時間・予約・受付条件は未考慮。
+</li>
+
+<li>
+路線形状は参考表示用。
+経路探索はGTFS時刻表と道路ネットワークを使用。
+</li>
+
 </ul>
 
 </div>
-
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
@@ -384,639 +398,786 @@ JR御殿場線は鉄道.gpkgの鉄道レイヤーを使用し、
 
 "use strict";
 
-// ==========================================================
-// 地図初期化
-// ==========================================================
-
 const map = L.map("map").setView(
-    [35.3, 138.93],
-    12
+ [35.3,138.93],
+ 12
 );
 
-// 表示順序
-map.createPane("meshPane");
-map.getPane("meshPane").style.zIndex = 410;
+[
+ ["mesh",410],
+ ["bus",430],
+ ["shuttle",435],
+ ["rail",440],
+ ["urban",445],
+ ["hospital",450],
+ ["stop",460]
+].forEach(([n,z])=>{
 
-map.createPane("busPane");
-map.getPane("busPane").style.zIndex = 430;
+ map.createPane(n);
 
-map.createPane("railPane");
-map.getPane("railPane").style.zIndex = 440;
+ map.getPane(n).style.zIndex=z;
 
-map.createPane("hospitalPane");
-map.getPane("hospitalPane").style.zIndex = 450;
-
-
-// ==========================================================
-// 背景地図
-// ==========================================================
-
-const bases = {
-
-    osm: L.tileLayer(
-        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-        {
-            maxZoom: 19,
-            attribution: "&copy; OpenStreetMap contributors"
-        }
-    ),
-
-    pale: L.tileLayer(
-        "https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",
-        {
-            maxZoom: 18,
-            attribution: "国土地理院"
-        }
-    ),
-
-    std: L.tileLayer(
-        "https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png",
-        {
-            maxZoom: 18,
-            attribution: "国土地理院"
-        }
-    )
-};
-
-let activeBase = bases.osm;
-
-activeBase.addTo(map);
-
-
-// ==========================================================
-// レイヤー
-// ==========================================================
-
-let meshLayer = L.geoJSON(null);
-
-let hospitalLayer = L.geoJSON(null);
-
-let busRouteLayer = L.geoJSON(null);
-
-let railRouteLayer = L.geoJSON(null);
-
-let data = null;
-
-
-// ==========================================================
-// 色分け
-// ==========================================================
-
-const colors = [
-    "#238b45",
-    "#a1d99b",
-    "#ffff99",
-    "#fdae61",
-    "#d7301f"
-];
-
-let transparency = 30;
-
-let meshOpacity = 0.70;
-
-
-function colorFor(p, k) {
-
-    if (p.access_status === "道路接続不可") {
-        return "#000000";
-    }
-
-    if (
-        p.access_status ===
-        "徒歩圏内の停留所・病院なし"
-    ) {
-        return "#888888";
-    }
-
-    const v = Number(p[k]);
-
-    if (
-        p[k] === null ||
-        p[k] === undefined ||
-        !Number.isFinite(v)
-    ) {
-        return "#bbbbbb";
-    }
-
-    if (k === "best_min_time") {
-
-        return colors[
-            [30,45,60,90].filter(x => v > x).length
-        ];
-    }
-
-    if (k === "best_transfer_min") {
-
-        return colors[
-            v === 0 ? 0 :
-            v === 1 ? 1 :
-            v === 2 ? 2 : 4
-        ];
-    }
-
-    return colors[
-        4 - [0,25,50,75].filter(x => v > x).length
-    ];
-}
-
-
-// ==========================================================
-// ポップアップ
-// ==========================================================
-
-function fmt(v) {
-
-    if (
-        v === null ||
-        v === undefined ||
-        !Number.isFinite(Number(v))
-    ) {
-        return "到達不可";
-    }
-
-    return Number(v).toFixed(1);
-}
-
-
-function popup(p) {
-
-    return `
-    <b>メッシュ ${p.mesh_id || ""}</b><br>
-    最短所要時間: ${fmt(p.best_min_time)}分<br>
-    乗換回数: ${fmt(p.best_transfer_min)}回<br>
-    到達可能率: ${fmt(p.best_reachable_rate)}%<br>
-    往復通院可能率: ${fmt(p.best_roundtrip_rate)}%<br>
-    接続状況: ${p.access_status || ""}
-    `;
-}
-
-
-// ==========================================================
-// 凡例
-// ==========================================================
-
-const legend = L.control({
-    position: "bottomright"
 });
 
-legend.onAdd = function() {
 
-    this.div = L.DomUtil.create(
-        "div",
-        "legend"
+const base={
+
+ osm:L.tileLayer(
+  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {
+   maxZoom:19,
+   attribution:"&copy; OpenStreetMap"
+  }
+ ),
+
+ bw:L.tileLayer(
+  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {
+   maxZoom:19,
+   className:"osm-bw",
+   attribution:"&copy; OpenStreetMap"
+  }
+ ),
+
+ pale:L.tileLayer(
+  "https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",
+  {
+   maxZoom:18,
+   attribution:"国土地理院"
+  }
+ ),
+
+ std:L.tileLayer(
+  "https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png",
+  {
+   maxZoom:18,
+   attribution:"国土地理院"
+  }
+ )
+
+};
+
+
+let active=base.osm.addTo(map);
+
+let layers={};
+
+let data=null;
+
+let opacity=.7;
+
+
+const renderer=L.svg({
+ pane:"mesh"
+});
+
+const pid="roadDisconnectedPatternHospital";
+
+
+function hatch(){
+
+ const svg=renderer._container;
+
+ if(!svg)return;
+
+ let defs=svg.querySelector("defs");
+
+ if(!defs){
+
+  defs=document.createElementNS(
+   "http://www.w3.org/2000/svg",
+   "defs"
+  );
+
+  svg.insertBefore(
+   defs,
+   svg.firstChild
+  );
+
+ }
+
+ if(!svg.querySelector("#"+pid)){
+
+  let p=document.createElementNS(
+   "http://www.w3.org/2000/svg",
+   "pattern"
+  );
+
+  p.setAttribute("id",pid);
+
+  p.setAttribute(
+   "patternUnits",
+   "userSpaceOnUse"
+  );
+
+  p.setAttribute("width","8");
+
+  p.setAttribute("height","8");
+
+  p.setAttribute(
+   "patternTransform",
+   "rotate(45)"
+  );
+
+  p.innerHTML=`
+   <rect width="8" height="8" fill="white"/>
+   <rect width="3" height="8" fill="#222"/>
+  `;
+
+  defs.appendChild(p);
+
+ }
+
+ if(layers.mesh){
+
+  layers.mesh.eachLayer(l=>{
+
+   const properties=l.feature.properties||{};
+
+   if(
+    properties.access_status==="道路接続不可"
+    && l.getElement()
+   ){
+
+    l.getElement().setAttribute(
+     "fill",
+     "url(#"+pid+")"
     );
 
-    return this.div;
+    l.getElement().setAttribute(
+     "fill-opacity",
+     String(opacity)
+    );
+
+   }
+
+  });
+
+ }
+
+}
+
+
+const esc=v=>String(v??"").replace(
+ /[&<>"']/g,
+ c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c])
+);
+
+
+const fmt=v=>
+ v===null
+ ||v===undefined
+ ||v===""
+ ||!Number.isFinite(Number(v))
+ ? "到達不可"
+ : Number(v).toFixed(1);
+
+
+function unreachable(p){
+
+ return (
+  p.best_reachable_rate===null
+  ||p.best_reachable_rate===undefined
+  ||Number(p.best_reachable_rate)<=0
+ );
+
+}
+
+
+const times=[
+ "#006d2c",
+ "#74c476",
+ "#e6b800",
+ "#fdae61",
+ "#d7301f",
+ "#762a83"
+];
+
+
+const rates=[
+ "#d7301f",
+ "#fdae61",
+ "#e6b800",
+ "#a1d99b",
+ "#238b45"
+];
+
+
+function color(p,k){
+
+ if(p.access_status==="道路接続不可"){
+  return "#fff";
+ }
+
+ if(unreachable(p)){
+  return "#242424";
+ }
+
+ const v=Number(p[k]);
+
+ if(!Number.isFinite(v)){
+  return "#242424";
+ }
+
+ if(k==="best_min_time"){
+
+  return times[
+   v<=15?0:
+   v<=30?1:
+   v<=45?2:
+   v<=60?3:
+   v<=90?4:5
+  ];
+
+ }
+
+ if(k==="best_transfer_min"){
+
+  return [
+   "#238b45",
+   "#a1d99b",
+   "#e6b800",
+   "#d7301f"
+  ][Math.min(3,v)];
+
+ }
+
+ if(
+  k==="best_roundtrip_rate"
+  &&v===0
+ ){
+  return rates[0];
+ }
+
+ return rates[
+  v<=25?1:
+  v<=50?2:
+  v<=75?3:4
+ ];
+
+}
+
+
+function popup(p){
+
+ const v=(k,u)=>{
+
+  if(p.access_status==="道路接続不可"){
+   return "道路接続不可";
+  }
+
+  if(unreachable(p)){
+   return "到達不可";
+  }
+
+  return fmt(p[k])+u;
+
+ };
+
+ return `
+ <b>メッシュ ${esc(p.mesh_id)}</b><br>
+ 最短所要時間: ${v("best_min_time","分")}<br>
+ 最小乗換回数: ${v("best_transfer_min","回")}<br>
+ 到達可能率: ${v("best_reachable_rate","%")}<br>
+ 往復可能率: ${v("best_roundtrip_rate","%")}<br>
+ 道路接続: ${esc(p.access_status)}<br>
+ 道路スナップ距離: ${fmt(p.snap_m)}m
+ `;
+
+}
+
+
+const legend=L.control({
+ position:"bottomright"
+});
+
+legend.onAdd=function(){
+
+ this.div=L.DomUtil.create(
+  "div",
+  "legend"
+ );
+
+ return this.div;
+
 };
 
 legend.addTo(map);
 
 
-function updateLegend() {
+function legendUpdate(){
 
-    const metric = document.getElementById(
-        "metric"
-    ).value;
+ let k=document.getElementById(
+  "metric"
+ ).value;
 
-    let labels = [];
-    let palette = [];
+ let labels;
+ let palette;
 
-    if (metric === "best_min_time") {
+ if(k==="best_min_time"){
 
-        labels = [
-            "30分以下",
-            "30～45分",
-            "45～60分",
-            "60～90分",
-            "90分超"
-        ];
+  labels=[
+   "15分以下",
+   "15～30分",
+   "30～45分",
+   "45～60分",
+   "60～90分",
+   "90分超"
+  ];
 
-        palette = colors;
-    }
+  palette=times;
 
-    else if (metric === "best_transfer_min") {
+ }else if(k==="best_transfer_min"){
 
-        labels = [
-            "0回",
-            "1回",
-            "2回",
-            "3回以上"
-        ];
+  labels=[
+   "0回",
+   "1回",
+   "2回",
+   "3回以上"
+  ];
 
-        palette = [
-            colors[0],
-            colors[1],
-            colors[2],
-            colors[4]
-        ];
-    }
+  palette=[
+   "#238b45",
+   "#a1d99b",
+   "#e6b800",
+   "#d7301f"
+  ];
 
-    else {
+ }else if(k==="best_roundtrip_rate"){
 
-        labels = [
-            "0%",
-            "0～25%",
-            "25～50%",
-            "50～75%",
-            "75～100%"
-        ];
+  labels=[
+   "0%",
+   "0%超～25%",
+   "25～50%",
+   "50～75%",
+   "75～100%"
+  ];
 
-        palette = [...colors].reverse();
-    }
+  palette=rates;
 
-    let html = "<b>評価指標</b><br>";
+ }else{
 
-    labels.forEach((label, i) => {
+  labels=[
+   "0%超～25%",
+   "25～50%",
+   "50～75%",
+   "75～100%"
+  ];
 
-        html += `
-        <span class="swatch"
-        style="background:${palette[i]}"></span>
-        ${label}<br>
-        `;
-    });
+  palette=rates.slice(1);
 
-    html += `
-    <span class="swatch"
-    style="background:#bbbbbb"></span>
-    到達不可<br>
+ }
 
-    <span class="swatch"
-    style="background:#888888"></span>
-    徒歩圏内の停留所・病院なし<br>
+ legend.div.innerHTML=labels.map(
+  (s,i)=>`
+   <span class="swatch"
+   style="background:${palette[i]}"></span>
+   ${s}<br>
+  `
+ ).join("")
+ +`
+ <span class="swatch"
+ style="background:#242424"></span>
+ 到達不可<br>
+ <span class="swatch hatch"></span>
+ 道路接続不可
+ `;
 
-    <span class="swatch"
-    style="background:#000000"></span>
-    道路接続不可
-    `;
-
-    legend.div.innerHTML = html;
 }
 
 
-// ==========================================================
-// メッシュ描画
-// ==========================================================
+function toggle(id){
 
-function render() {
+ const layer=(
+  id==="meshes"
+  ?layers.mesh
+  :layers[id]
+ );
 
-    if (!data) return;
+ if(!layer)return;
 
-    const metric = document.getElementById(
-        "metric"
-    ).value;
+ if(
+  document.getElementById(id).checked
+ ){
 
-    meshLayer.clearLayers();
+  layer.addTo(map);
 
-    meshLayer.addData(data.meshes);
+ }else{
 
-    meshLayer.eachLayer(layer => {
+  map.removeLayer(layer);
 
-        const p = layer.feature.properties || {};
+ }
 
-        const color = colorFor(p, metric);
-
-        if (layer.setStyle) {
-
-            layer.setStyle({
-                color: "#666666",
-                weight: 0.5,
-                fillColor: color,
-                fillOpacity: meshOpacity
-            });
-        }
-
-        layer.bindPopup(popup(p));
-    });
-
-    if (
-        document.getElementById(
-            "meshes"
-        ).checked
-    ) {
-
-        if (!map.hasLayer(meshLayer)) {
-            map.addLayer(meshLayer);
-        }
-
-    } else {
-
-        map.removeLayer(meshLayer);
-    }
-
-    updateLegend();
 }
 
 
-// ==========================================================
-// 透過度
-// ==========================================================
+function render(){
 
-document.getElementById(
-    "meshOpacity"
-).addEventListener("input", event => {
+ if(!data)return;
 
-    transparency = Number(event.target.value);
+ const k=document.getElementById(
+  "metric"
+ ).value;
 
-    meshOpacity = 1 - transparency / 100;
+ layers.mesh.eachLayer(l=>{
 
-    document.getElementById(
-        "opacityValue"
-    ).textContent = transparency + "%";
+  l.setStyle({
 
-    meshLayer.eachLayer(layer => {
+   color:"#666",
 
-        if (layer.setStyle) {
+   weight:.5,
 
-            layer.setStyle({
-                fillOpacity: meshOpacity
-            });
-        }
-    });
-});
+   fillColor:color(
+    l.feature.properties,
+    k
+   ),
 
+   fillOpacity:opacity
 
-// ==========================================================
-// 操作
-// ==========================================================
+  });
 
-document.getElementById(
-    "metric"
-).addEventListener("change", render);
+ });
 
-document.getElementById(
-    "base"
-).addEventListener("change", event => {
+ toggle("meshes");
 
-    map.removeLayer(activeBase);
+ requestAnimationFrame(hatch);
 
-    activeBase = bases[event.target.value];
+ legendUpdate();
 
-    activeBase.addTo(map);
-});
-
-
-function toggleLayer(id, layer) {
-
-    const checked = document.getElementById(
-        id
-    ).checked;
-
-    if (checked) {
-        map.addLayer(layer);
-    } else {
-        map.removeLayer(layer);
-    }
 }
 
 
 document.getElementById(
-    "meshes"
-).addEventListener("change", render);
+ "metric"
+).onchange=render;
+
 
 document.getElementById(
-    "hospitals"
-).addEventListener("change", () => {
+ "base"
+).onchange=e=>{
 
-    toggleLayer(
-        "hospitals",
-        hospitalLayer
-    );
+ map.removeLayer(active);
+
+ active=base[
+  e.target.value
+ ].addTo(map);
+
+};
+
+
+document.getElementById(
+ "opacity"
+).oninput=e=>{
+
+ opacity=1-Number(
+  e.target.value
+ )/100;
+
+ document.getElementById(
+  "opval"
+ ).textContent=e.target.value+"%";
+
+ render();
+
+};
+
+
+[
+ "meshes",
+ "facilities",
+ "stops",
+ "bus",
+ "shuttle",
+ "rail",
+ "urban"
+].forEach(id=>{
+
+ document.getElementById(
+  id
+ ).onchange=()=>{
+
+  if(id==="meshes"){
+   render();
+  }else{
+   toggle(id);
+  }
+
+ };
+
 });
 
-document.getElementById(
-    "busRoutes"
-).addEventListener("change", () => {
-
-    toggleLayer(
-        "busRoutes",
-        busRouteLayer
-    );
-});
 
 document.getElementById(
-    "railRoutes"
-).addEventListener("change", () => {
+ "helpbtn"
+).onclick=()=>{
 
-    toggleLayer(
-        "railRoutes",
-        railRouteLayer
-    );
-});
+ document.getElementById(
+  "help"
+ ).style.display="block";
 
+};
 
-// ==========================================================
-// 分析条件説明
-// ==========================================================
-
-function closeHelp() {
-
-    document.getElementById(
-        "helpPanel"
-    ).style.display = "none";
-
-    document.getElementById(
-        "helpOverlay"
-    ).style.display = "none";
-}
 
 document.getElementById(
-    "openHelp"
-).addEventListener("click", () => {
+ "close"
+).onclick=()=>{
 
-    document.getElementById(
-        "helpPanel"
-    ).style.display = "block";
+ document.getElementById(
+  "help"
+ ).style.display="none";
 
-    document.getElementById(
-        "helpOverlay"
-    ).style.display = "block";
-});
-
-document.getElementById(
-    "closeHelp"
-).addEventListener("click", closeHelp);
-
-document.getElementById(
-    "helpOverlay"
-).addEventListener("click", closeHelp);
+};
 
 
-// ==========================================================
-// data.json読み込み
-// ==========================================================
+fetch(
+ "./data.json?t="+Date.now(),
+ {
+  cache:"no-store"
+ }
+)
 
-fetch("./data.json")
+.then(r=>{
 
-.then(response => {
+ if(!r.ok){
+  throw Error("HTTP "+r.status);
+ }
 
-    if (!response.ok) {
-
-        throw new Error(
-            "data.json HTTP " + response.status
-        );
-    }
-
-    return response.json();
-})
-
-.then(d => {
-
-    data = d;
-
-    // メッシュ
-    meshLayer = L.geoJSON(
-        null,
-        {
-            pane: "meshPane",
-
-            pointToLayer: (feature, latlng) =>
-                L.circleMarker(
-                    latlng,
-                    {
-                        pane: "meshPane",
-                        radius: 5,
-                        fillOpacity: meshOpacity
-                    }
-                )
-        }
-    );
-
-    meshLayer.addTo(map);
-
-    // バス路線網
-    busRouteLayer = L.geoJSON(
-        d.bus_routes,
-        {
-            pane: "busPane",
-
-            style: {
-                pane: "busPane",
-                color: "#1976d2",
-                weight: 3,
-                opacity: 0.9
-            },
-
-            onEachFeature: (feature, layer) => {
-
-                layer.bindTooltip(
-                    "バス路線網",
-                    {
-                        sticky: true
-                    }
-                );
-            }
-        }
-    );
-
-    // JR御殿場線
-    railRouteLayer = L.geoJSON(
-        d.rail_routes,
-        {
-            pane: "railPane",
-
-            style: {
-                pane: "railPane",
-                color: "#9c27b0",
-                weight: 4,
-                opacity: 0.95
-            },
-
-            onEachFeature: (feature, layer) => {
-
-                layer.bindTooltip(
-                    "JR御殿場線",
-                    {
-                        sticky: true
-                    }
-                );
-            }
-        }
-    );
-
-    // 病院
-    hospitalLayer = L.geoJSON(
-        d.hospitals,
-        {
-            pane: "hospitalPane",
-
-            pointToLayer: (feature, latlng) =>
-                L.circleMarker(
-                    latlng,
-                    {
-                        pane: "hospitalPane",
-                        radius: 6,
-                        color: "#003366",
-                        fillColor: "#003366",
-                        fillOpacity: 1,
-                        weight: 1
-                    }
-                ),
-
-            onEachFeature: (feature, layer) => {
-
-                const p = feature.properties || {};
-
-                const name = (
-                    p.hospital_name ||
-                    p.hospital_id ||
-                    "病院"
-                );
-
-                layer.bindTooltip(
-                    String(name),
-                    {
-                        sticky: true,
-                        direction: "top"
-                    }
-                );
-
-                layer.bindPopup(String(name));
-            }
-        }
-    );
-
-    hospitalLayer.addTo(map);
-
-    document.getElementById(
-        "info"
-    ).textContent =
-        "評価日: " + d.metadata.date +
-        " ｜メッシュ: " +
-        d.meshes.features.length +
-        " ｜病院: " +
-        d.hospitals.features.length +
-        " ｜バス: " +
-        d.metadata.bus_trips +
-        "便 ｜JR: " +
-        d.metadata.rail_trips +
-        "便";
-
-    render();
-
-    const bounds = meshLayer.getBounds();
-
-    if (bounds.isValid()) {
-        map.fitBounds(bounds.pad(0.08));
-    }
+ return r.json();
 
 })
 
-.catch(error => {
+.then(d=>{
 
-    document.getElementById(
-        "error"
-    ).style.display = "block";
+ data=d;
 
-    document.getElementById(
-        "error"
-    ).textContent =
-        "地図データ読み込みエラー: " +
-        error.message;
+ layers.mesh=L.geoJSON(
+  d.meshes,
+  {
+   pane:"mesh",
+   renderer:renderer,
 
-    console.error(error);
+   onEachFeature:(f,l)=>{
+
+    l.bindPopup(
+     popup(f.properties||{})
+    );
+
+   }
+  }
+ );
+
+ layers.facilities=L.geoJSON(
+  d.facilities,
+  {
+   pane:"hospital",
+
+   pointToLayer:(f,ll)=>
+    L.circleMarker(
+     ll,
+     {
+      pane:"hospital",
+      radius:7,
+      color:"#003366",
+      fillColor:"#00bcd4",
+      fillOpacity:1,
+      weight:2
+     }
+    ),
+
+   onEachFeature:(f,l)=>{
+
+    const name=String(
+     f.properties.facility_name
+     ||"病院"
+    );
+
+    l.bindTooltip(
+     name,
+     {
+      sticky:true
+     }
+    );
+
+    l.bindPopup(
+     esc(name)
+    );
+
+   }
+  }
+ );
+
+ layers.stops=L.geoJSON(
+  d.allowed_stops,
+  {
+   pane:"stop",
+
+   pointToLayer:(f,ll)=>
+    L.circleMarker(
+     ll,
+     {
+      pane:"stop",
+      radius:4,
+      color:"#006400",
+
+      fillColor:
+       f.properties.mode==="SHUTTLE"
+       ?"#ff9900"
+       :"#00ff66",
+
+      fillOpacity:1
+     }
+    ),
+
+   onEachFeature:(f,l)=>{
+
+    l.bindTooltip(
+     esc(
+      f.properties.stop_name||""
+     ),
+     {
+      sticky:true
+     }
+    );
+
+   }
+  }
+ );
+
+
+ const route=(
+  geo,
+  pane,
+  color,
+  width
+ )=>L.geoJSON(
+  geo,
+  {
+   pane:pane,
+
+   style:{
+    color:color,
+    weight:width,
+    opacity:.9
+   },
+
+   onEachFeature:(f,l)=>{
+
+    l.bindTooltip(
+     esc(
+      f.properties.route_name||""
+     ),
+     {
+      sticky:true
+     }
+    );
+
+   }
+  }
+ );
+
+
+ layers.bus=route(
+  d.bus_routes,
+  "bus",
+  "#1976d2",
+  3
+ );
+
+ layers.shuttle=route(
+  d.shuttle_routes,
+  "shuttle",
+  "#e67e22",
+  4
+ );
+
+ layers.rail=route(
+  d.rail_routes,
+  "rail",
+  "#9c27b0",
+  4
+ );
+
+ layers.urban=L.geoJSON(
+  d.urban_area,
+  {
+   pane:"urban",
+
+   style:{
+    color:"#444",
+    weight:3,
+    dashArray:"12,5,2,5",
+    fill:false
+   }
+  }
+ );
+
+
+ [
+  "facilities",
+  "stops",
+  "bus",
+  "shuttle",
+  "rail",
+  "urban"
+ ].forEach(toggle);
+
+
+ render();
+
+
+ document.getElementById(
+  "info"
+ ).textContent=
+  "評価日: "+d.metadata.date
+  +"｜メッシュ: "+d.metadata.mesh_count
+  +"｜病院: "+d.metadata.hospital_count
+  +"｜許可GTFS停留所: "
+  +d.metadata.allowed_gtfs_stops
+  +"｜出発25時刻";
+
+
+ if(
+  layers.mesh.getBounds().isValid()
+ ){
+
+  map.fitBounds(
+   layers.mesh.getBounds().pad(.08)
+  );
+
+ }
+
+
+ layers.mesh.on(
+  "add",
+  ()=>requestAnimationFrame(hatch)
+ );
+
+ map.on(
+  "zoomend",
+  ()=>requestAnimationFrame(hatch)
+ );
+
+})
+
+.catch(e=>{
+
+ document.getElementById(
+  "error"
+ ).textContent=
+  "読み込みエラー: "+e.message;
+
+ console.error(e);
+
 });
 
-updateLegend();
+
+legendUpdate();
 
 </script>
 
